@@ -47,7 +47,14 @@ Aplicar somente se desejar
 Backup do conjunto anterior + troca validada
 ```
 
-A interface é desktop, projetada para o uso do seletor ao lado do jogo. O repositório não inclui capturas que redistribuam os gráficos originais do PES ou os kits de terceiros.
+### Prévia desktop
+
+<p align="center">
+  <img src="docs/desktop-preview.webp" alt="Captura real do seletor desktop, com um jogador utilizando o uniforme escolhido" width="1000">
+  <br><em>Captura real em modo de prévia com arquivos locais do jogo, não distribuídos no projeto.</em>
+</p>
+
+A captura acima documenta a interface executada localmente. Ela não é um arquivo de kit, textura, modelo, fonte ou componente utilizado pelo aplicativo.
 
 ## Comece aqui
 
