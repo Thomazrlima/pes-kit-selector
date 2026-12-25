@@ -1,0 +1,147 @@
+{
+  "stoke": {
+    "name": "Stoke City",
+    "aliases": [
+      "Stoke",
+      "Stoke City",
+      "Stoke City FC"
+    ],
+    "accent": "#d44358",
+    "folder": "Stoke",
+    "default": "2014-15"
+  },
+  "udinese": {
+    "name": "Udinese",
+    "aliases": [
+      "Udinese",
+      "Udinese Calcio"
+    ],
+    "accent": "#c6ac75"
+  },
+  "schalke": {
+    "name": "Schalke 04",
+    "aliases": [
+      "Schalke",
+      "Schalke 04",
+      "FC Schalke 04",
+      "FC Schalke",
+      "FC Gelsenkirchen-Schalke 04"
+    ],
+    "accent": "#4799ee"
+  },
+  "roma": {
+    "name": "Roma",
+    "aliases": [
+      "Roma",
+      "AS Roma",
+      "A.S. Roma"
+    ],
+    "accent": "#d94e4b"
+  },
+  "lyon": {
+    "name": "Lyon",
+    "aliases": [
+      "Lyon",
+      "Olympique Lyon",
+      "Olympique Lyonnais",
+      "OL Lyonnais"
+    ],
+    "accent": "#719eff"
+  },
+  "santos": {
+    "name": "Santos",
+    "aliases": [
+      "Santos",
+      "Santos FC",
+      "Santos F.C."
+    ],
+    "accent": "#d1e0ee"
+  },
+  "vitoria": {
+    "name": "Vitória",
+    "aliases": [
+      "Vitória",
+      "Vitoria",
+      "EC Vitória",
+      "E.C. Vitória",
+      "Esporte Clube Vitória",
+      "Vitoria BA",
+      "Vitória BA",
+      "Vitória (BA)"
+    ],
+    "accent": "#e84d4e"
+  },
+  "lazio": {
+    "name": "Lazio",
+    "aliases": [
+      "Lazio",
+      "SS Lazio",
+      "S.S. Lazio"
+    ],
+    "accent": "#91d1f5"
+  },
+  "koln": {
+    "name": "Colônia",
+    "aliases": [
+      "Colonia",
+      "1. FC Köln",
+      "FC Köln",
+      "1 FC Koln",
+      "Köln",
+      "Koln",
+      "FC Cologne",
+      "1. FC Cologne",
+      "FC Koeln",
+      "1. FC Koeln"
+    ],
+    "accent": "#ce1e33"
+  },
+  "sport": {
+    "name": "Sport Recife",
+    "aliases": [
+      "Sport Club do Recife",
+      "Sport Recife",
+      "Sport Club Recife",
+      "Sport no Criciuma"
+    ],
+    "accent": "#c92a35"
+  },
+  "mainz": {
+    "name": "Mainz 05",
+    "aliases": [
+      "Mainz",
+      "Mainz 05",
+      "FSV Mainz 05",
+      "1. FSV Mainz 05",
+      "1. FSV Mainz"
+    ],
+    "accent": "#c11c34",
+    "league": "Bundesliga",
+    "default": "2013-14"
+  },
+  "athletic": {
+    "name": "Athletic Bilbao",
+    "aliases": [
+      "Athletic",
+      "Athletic Club",
+      "Athletic Bilbao",
+      "Athletic Club de Bilbao",
+      "Athletic Club Bilbao",
+      "Bilbao"
+    ],
+    "accent": "#cf1735",
+    "league": "La Liga",
+    "default": "2013-14"
+  },
+  "brasil": {
+    "name": "Brasil",
+    "aliases": [
+      "Brazil",
+      "Brasil"
+    ],
+    "accent": "#edc248",
+    "league": "Seleções",
+    "default": "2011",
+    "team_id": 45
+  }
+}

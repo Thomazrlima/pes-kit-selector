@@ -1,0 +1,4 @@
+
+/* A mesma família em toda a interface, inclusive diálogos e controles nativos. */
+body,body *{font-family:'PES 2013 Menu',Arial,sans-serif!important;font-synthesis:none}
+dialog.pes-dialog[open] form{display:flex;justify-content:center}dialog.pes-dialog[open] button{position:static;transform:none;margin:0;line-height:1.1}body:has(#pesDialog[open]) .foot{visibility:hidden}

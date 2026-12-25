@@ -1,0 +1,1 @@
+if(location.protocol==='http:'){setInterval(()=>fetch('/ping').catch(()=>{}),15000)}

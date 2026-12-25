@@ -1,0 +1,10 @@
+
+.pes-badge{display:inline-grid;position:relative;isolation:isolate;flex:none;width:35px;height:35px;vertical-align:middle}
+.pes-badge img{width:100%;height:100%;object-fit:contain;filter:saturate(1.03) contrast(1.09) drop-shadow(0 1px 1px #0b1224) drop-shadow(1px 2px 2px #000a)}
+.pes-badge::after{content:'';position:absolute;inset:0;pointer-events:none;
+-webkit-mask:var(--pes-crest) center/contain no-repeat;mask:var(--pes-crest) center/contain no-repeat;
+background:linear-gradient(164deg,#ffffff92 3%,#ffffff38 17%,transparent 52%,#10182943 89%,#0d172d78 100%),
+radial-gradient(ellipse 86% 62% at 32% -15%,#fff9 0%,#e9f7ff2e 65%,transparent 95%);}
+.preview-header{min-height:35px;position:relative}.preview-team{gap:10px}.preview-team .pes-badge{width:52px;height:52px;margin-block:-8px}.preview-team .pes-badge img{width:100%;height:100%}@media(max-width:720px){.preview-team .pes-badge{width:43px;height:43px;margin-block:-3px}}
+
+dialog.pes-dialog[open] form{display:flex;justify-content:center}dialog.pes-dialog[open] button{position:static;transform:none;margin:0;line-height:1.1}body:has(#pesDialog[open]) .foot{visibility:hidden}

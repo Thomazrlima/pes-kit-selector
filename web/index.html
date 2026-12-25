@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PES 2013 | Seletor de clubes</title>
+<link rel="icon" type="image/svg+xml" href="@@LOCAL_URI_0@@">
+@@STYLE_0@@
+@@STYLE_1@@@@STYLE_2@@@@STYLE_3@@@@STYLE_4@@@@STYLE_5@@@@STYLE_6@@</head>
+<body><main class="screen">
+<div class="mast"><span class="logo-frame"><img class="pes-logo" src="@@LOCAL_URI_3@@" alt="Pro Evolution Soccer 2013"></span><span class="edit-mode-mark"><img class="edit-icon" alt="" src="@@LOCAL_EDIT_SVG@@"><span>Edição</span></span></div>
+<div class="main">
+<section class="menu" aria-label="Opções do uniforme">
+<h1 class="edit-caption">Uniformes</h1>
+<div class="editorrows" id="editorRows">
+<div class="editor-row active" data-field="0"><span>Clube</span><div class="selector-value"><button aria-label="Clube anterior" data-step="-1">‹</button><output id="clubValue" aria-live="polite"></output><button aria-label="Próximo clube" data-step="1">›</button></div></div>
+<div class="editor-row" data-field="1"><span>Temporada</span><div class="selector-value"><button aria-label="Temporada anterior" data-step="-1">‹</button><output id="yearValue"></output><button aria-label="Próxima temporada" data-step="1">›</button></div></div>
+<div class="editor-row" data-field="2"><span>Uniforme</span><div class="selector-value"><button aria-label="Uniforme anterior" data-step="-1">‹</button><output id="slotValue"></output><button aria-label="Próximo uniforme" data-step="1">›</button></div></div>
+<div class="editor-row" data-field="3"><span>Comparação</span><div class="selector-value"><button aria-label="Alternar comparação" data-step="-1">‹</button><output id="compareValue"></output><button aria-label="Alternar comparação" data-step="1">›</button></div></div>
+<div class="editor-row" data-field="4"><span>Modo de troca</span><div class="selector-value"><button aria-label="Alternar modo de troca" data-step="-1">‹</button><output id="batchModeValue" aria-live="polite"></output><button aria-label="Alternar modo de troca" data-step="1">›</button></div></div>
+<div class="editor-row" data-field="5" hidden><span>Seleção no lote</span><div class="selector-value"><button aria-label="Alternar seleção no lote" data-step="-1">‹</button><output id="batchPickValue" aria-live="polite"></output><button aria-label="Alternar seleção no lote" data-step="1">›</button></div></div>
+</div>
+<ul id="batchPlan" class="batch-plan" aria-label="Clubes selecionados" hidden></ul>
+<div id="years" hidden></div><div id="slots" hidden></div>
+<button id="compare" aria-pressed="false" hidden><span id="compareLabel"></span></button>
+</section>
+<section class="stage" aria-label="Prévia do uniforme"><div class="preview-header"><div class="preview-team"><span class="pes-badge"><img id="teamCrest" alt=""></span></div><div class="rotate"><span>Girar</span><button id="front" aria-label="Girar à esquerda (Q ou LB)" title="Q ou LB"><img class="pes-pad" data-button="LB" alt="" src="@@LOCAL_URI_4@@"></button><button id="back" aria-label="Girar à direita (E ou RB)" title="E ou RB"><img class="pes-pad" data-button="RB" alt="" src="@@LOCAL_URI_5@@"></button><input hidden type="range" id="turn" min="0" max="359" value="0"></div></div>
+<div class="compare" id="viewArea">
+<div id="refPane" class="view" hidden><h3 id="old"></h3><canvas width="540" height="620" id="left" aria-label="Uniforme de referência"></canvas><div id="emptyL" class="empty" hidden>Não disponível</div></div>
+<div class="view"><h3 id="new"></h3><canvas width="540" height="620" id="right" aria-label="Uniforme selecionado"></canvas><div id="emptyR" class="empty" hidden>Não disponível</div></div></div>
+</section></div>
+<footer class="foot"><p id="notice" role="status" aria-live="polite"></p><div class="actions" id="installActions"><button id="apply"><img class="pes-pad" data-button="X" alt="X" src="@@LOCAL_URI_6@@">Só aplicar</button><button id="play" class="primary"><img class="pes-pad" data-button="A" alt="A" src="@@LOCAL_URI_7@@">Aplicar e jogar</button><button id="batchApply" class="primary" hidden disabled><img class="pes-pad" data-button="X" alt="X" src="@@LOCAL_URI_8@@"><span id="batchActionLabel">Aplicar selecionados</span></button></div></footer>
+</main><dialog class="pes-dialog" id="pesDialog" aria-label="Mensagem do seletor" aria-describedby="pesDialogText">
+<h2 id="pesDialogTitle">[Stoke City]</h2><p id="pesDialogText"></p>
+<form method="dialog"><button autofocus>Fechar</button></form>
+
+</dialog>
+@@SCRIPT_0@@@@SCRIPT_1@@</body></html>

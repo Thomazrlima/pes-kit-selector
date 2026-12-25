@@ -1,0 +1,7 @@
+
+.editor-row{color:#e1edf5;font-weight:700;font-size:16px;letter-spacing:0;text-shadow:0 1px 2px #071526,0 0 2px #071526}
+.editor-row.active{color:#fff}
+.editor-row>span,.editor-row .selector-value output,.editor-row[data-field="0"] output{font:inherit;color:inherit}
+.edit-caption{color:#eff8ff;font-size:16px;letter-spacing:0}
+@media(max-width:720px){.editor-row,.edit-caption{font-size:14px}}
+dialog.pes-dialog[open] form{display:flex;justify-content:center}dialog.pes-dialog[open] button{position:static;transform:none;margin:0;line-height:1.1}body:has(#pesDialog[open]) .foot{visibility:hidden}

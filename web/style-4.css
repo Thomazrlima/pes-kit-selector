@@ -1,0 +1,4 @@
+
+@font-face{font-family:'PES 2013 Menu';src:url('@@LOCAL_URI_2@@') format('truetype');font-weight:400 900;font-style:normal;font-display:swap}
+.screen,.edit-caption,.editor-row,.editor-row[data-field="0"] output,.selector-value button,.rotate button,.screen .actions button,.pes-dialog,.pes-dialog button,.pes-dialog .dialog-hint{font-family:'PES 2013 Menu',Arial,sans-serif;font-synthesis:none}
+dialog.pes-dialog[open] form{display:flex;justify-content:center}dialog.pes-dialog[open] button{position:static;transform:none;margin:0;line-height:1.1}body:has(#pesDialog[open]) .foot{visibility:hidden}

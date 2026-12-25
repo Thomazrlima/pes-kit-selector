@@ -1,0 +1,9 @@
+
+.pes-pad{object-fit:contain;width:19px;height:19px;flex:none;vertical-align:middle}
+.rotate button:has(.pes-pad){border:0!important;background:none!important;box-shadow:none!important;min-width:24px;padding:0;display:inline-grid;place-items:center}
+.rotate .pes-pad{width:23px;height:19px}
+.actions button .pes-pad{margin-right:4px}
+.actions button:disabled{opacity:1;color:#8d9baa}
+.actions button:disabled .pes-pad{opacity:.78}
+.dialog-hint .pes-pad{margin-right:0}
+dialog.pes-dialog[open] form{display:flex;justify-content:center}dialog.pes-dialog[open] button{position:static;transform:none;margin:0;line-height:1.1}body:has(#pesDialog[open]) .foot{visibility:hidden}
