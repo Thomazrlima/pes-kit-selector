@@ -1,17 +1,183 @@
-# PES Kit Selector — V9.4, código separado
-Seletor local de uniformes GDB para PES 2013. O repositório contém código do seletor, não arquivos do jogo, uniformes, escudos, logos, fontes, ícones, modelos ou rostos de terceiros. Não afiliado à Konami. Os dados do V9.4 foram preservados **somente localmente**; o importador não inclui nem baixa material do jogo.
+# PES Kit Selector
 
-## Uso (Python 3.10+, Windows para instalar)
-1. Clone o repositório. Tenha sua própria cópia autorizada do seletor V9.4 e seus próprios kits GDB.
-2. Opcional: importe os dados visuais da V9.4: `python tools/import_local.py "CAMINHO/Seletor.html"`. Isso extrai somente os dados para `local/assets.json`, ignorado. Não redistribua esse arquivo.
-3. `python tools/build.py` recompõe `Sistema/Seletor.html`, ignorado. Sem importação, a interface funciona sem prévia de jogador; não simula que existe um modelo. Com importação, mantém mesh/UV, materiais, face/rig, golas, idle, rotação e numeração originais.
-4. Prévia local sem qualquer escrita no jogo: `python Sistema/seletor.py --kits "CAMINHO/kits"`. Para modo offline, abra `Sistema/Seletor.html` após a importação.
-5. Somente para aplicar, com PES **fechado**, execute `python Sistema/seletor.py --pes "CAMINHO/PES2013" --kits "CAMINHO/kits"`. Aplique após revisar o clube/temporada. O servidor usa apenas 127.0.0.1 e token de requisição, backups por clube e troca com staging/rollback. Não execute no save.
-6. Cada temporada GDB: `kits/<clube>/<temporada>/pa|pb|pc|ga|gb/` com `kit.png`, `config.txt`, `numbers.png`, `font.png`. Somente `pa` e `pb` completas permitem aplicação. Outros slots são opcionais.
-7. `local/config.json` (opcional, a partir de `config.example.json`) permite preservar nomes de backups de uma instalação específica. Não há caminhos pessoais padrão.
+<p align="center">
+  <strong>O seu uniforme. A sua temporada. A sua maneira de jogar.</strong><br>
+  Seletor desktop de uniformes históricos para Pro Evolution Soccer 2013.
+</p>
 
-### Desenvolvimento
-`python -m unittest discover -s tests -v`. Os testes usam pastas temporárias e arquivos sintéticos; nunca acessam a instalação. Ligue a visualização final no navegador local quando houver importação. O launcher C# é fonte opcional; o repo não inclui Python redistribuído nem executáveis. A versão original V9.4 tinha 91 conjuntos, conferidos localmente; não os inclua no Git.
+<p align="center">
+  <a href="https://github.com/Thomazrlima/pes-kit-selector/actions/workflows/tests.yml"><img alt="Estado do workflow de testes" src="https://github.com/Thomazrlima/pes-kit-selector/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="WebGL" src="https://img.shields.io/badge/WebGL-3D-26364A">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-desktop-0078D4">
+</p>
 
-### Licenças
-O repositório não declara licença de redistribuição de material do PES, patch ou terceiros. Use somente dados que você pode usar localmente. A extração da V9.4 não é um extrator completo de jogadores/animações de arquivos IMG; o módulo originais.py lê apenas texturas originais suportadas em dt0c.img. Uma futura ferramenta de extração local deverá documentar versões AFS/WESYS, malha, rig, UV e autorização para uso. 
+<p align="center">
+  <a href="#o-que-o-seletor-faz">Funcionalidades</a> ·
+  <a href="#comece-aqui">Instalação</a> ·
+  <a href="#como-o-seletor-protege-o-jogo">Segurança</a> ·
+  <a href="#por-dentro-do-projeto">Arquitetura</a>
+</p>
+
+---
+
+## O que o seletor faz
+
+Escolha um clube, uma temporada e um uniforme. Veja-o no jogador antes de decidir se quer aplicá-lo ao PES. A ideia é fazer a troca de uniformes históricos com a familiaridade de um menu de edição, sem substituir manualmente arquivos da instalação a cada partida.
+
+- **Catálogo por clube e temporada.** Uniformes titular, reserva, terceiro e de goleiro, conforme os conjuntos GDB que você possui.
+- **Prévia no jogador.** Com seus dados visuais locais importados, o renderizador WebGL usa geometria, UV, materiais, golas, rosto, cabelo, botas e movimento idle. Gire o jogador e compare lado a lado a seleção com a referência ou o uniforme atual.
+- **Numeração e tipografia.** Veja o número de exemplo sobre a camisa; o jogo continua recebendo os arquivos GDB de fonte e números separadamente.
+- **Aplicação individual ou em lote.** Escolha uma temporada por clube, confira as variantes e aplique somente quando quiser, com o PES fechado.
+- **Preservação da instalação.** Backups, validação da cópia e tentativa de restauração em caso de falha. Abrir a prévia não altera o jogo.
+
+> O acervo local de desenvolvimento foi conferido com 91 conjuntos distribuídos entre clubes e a seleção brasileira. Esse catálogo depende dos seus arquivos locais e **não é conteúdo distribuído por este repositório**.
+
+### Fluxo
+
+```text
+Escolher clube e temporada
+          ↓
+Visualizar o uniforme no jogador
+          ↓
+Comparar e conferir a seleção
+          ↓
+Aplicar somente se desejar
+          ↓
+Backup do conjunto anterior + troca validada
+```
+
+A interface é desktop, projetada para o uso do seletor ao lado do jogo. O repositório não inclui capturas que redistribuam os gráficos originais do PES ou os kits de terceiros.
+
+## Comece aqui
+
+Requisitos: **Python 3.10 ou superior**, navegador com WebGL e uma instalação Windows do PES 2013/Kitserver para aplicar uniformes. Você pode usar a prévia sem apontar para o jogo.
+
+### 1. Obtenha o código
+
+```powershell
+git clone https://github.com/Thomazrlima/pes-kit-selector.git
+cd pes-kit-selector
+```
+
+### 2. Importe seus dados visuais locais
+
+Se você já possui uma cópia autorizada do seletor anterior, use o arquivo HTML original dessa cópia:
+
+```powershell
+python tools/import_local.py "CAMINHO/Seletor.html"
+python tools/build.py
+```
+
+O importador separa os dados do jogador e da interface em `local/assets.json`. O build monta a página local `Sistema/Seletor.html` a partir do código e desse arquivo. Seus dados não entram no Git.
+
+Sem os dados visuais, o build ainda é utilizável em modo de prévia, mas não apresenta um jogador fictício em lugar do modelo ausente. Para compilar somente o código:
+
+```powershell
+python tools/build.py --without-assets
+```
+
+### 3. Aponte para os seus kits
+
+Cada conjunto segue a organização do Kitserver:
+
+```text
+kits/
+└── clube/
+    └── temporada/
+        ├── pa/   # titular
+        ├── pb/   # reserva
+        ├── pc/   # terceiro, opcional
+        ├── ga/   # goleiro, opcional
+        └── gb/   # goleiro, opcional
+```
+
+Cada variante instalável exige `kit.png`, `config.txt`, `font.png` e `numbers.png`. Para aplicar um conjunto, as variantes titular e reserva precisam estar completas. Não misture layouts incompatíveis de outras versões do jogo.
+
+### 4. Abra a prévia
+
+```powershell
+python Sistema/seletor.py --kits "CAMINHO/kits"
+```
+
+O seletor inicia um servidor **somente no seu computador**, em `127.0.0.1`, e abre a interface no navegador. Nesse modo, sem `--pes`, as operações de aplicação ficam desativadas no servidor.
+
+### 5. Aplique somente quando estiver pronto
+
+Feche o PES. Execute:
+
+```powershell
+python Sistema/seletor.py --pes "CAMINHO/PES2013" --kits "CAMINHO/kits"
+```
+
+Escolha o clube e a temporada. Use **Só aplicar**, ou **Aplicar e jogar** se quiser iniciar o executável após a troca. Em modo lote, confirme os clubes selecionados antes de aplicar.
+
+O código-fonte do launcher C# também está disponível em `Sistema/Seletor.cs` para uma integração local; nenhum executável ou runtime é distribuído pelo repositório.
+
+## Como o seletor protege o jogo
+
+A troca usa a pasta de preparação, confere os arquivos copiados e preserva o conjunto ativo em uma pasta de backup antes de substituir a pasta do clube. Também:
+
+- consulta o mapeamento do Kitserver e rejeita clube sem identificação única;
+- verifica que o PES está fechado antes de trocar ou iniciar o jogo;
+- bloqueia links simbólicos, junções e destinos inconsistentes durante a aplicação;
+- preserva as variantes de goleiro existentes do mesmo clube quando o conjunto novo não as inclui;
+- exige origem e token local válidos para as requisições de aplicação;
+- em troca de lote, tenta restaurar os clubes já alterados se uma etapa falhar.
+
+**Restauração:** feche o jogo e selecione o original do patch quando disponível e completo. Se precisar de recuperação manual, preserve a pasta ativa atual, identifique o backup correto do mesmo clube e só então restaure o conjunto. Nunca sobrescreva ou apague a única cópia de um backup.
+
+Configurações específicas da sua instalação, como nomes personalizados de backups, podem ficar em `local/config.json`. Use `config.example.json` como base. Não há um caminho de instalação pessoal predefinido.
+
+## Por dentro do projeto
+
+```text
+Sistema/
+  seletor.py       servidor local, catálogo, validação e aplicação GDB
+  originais.py     leitura local de texturas originais suportadas
+  clubes.json      catálogo e aliases
+  Seletor.cs        launcher desktop opcional
+web/
+  index.html       estrutura da interface
+  style-*.css      apresentação desktop
+  script-*.js      estado, comparação, controles e renderizador WebGL
+tools/
+  import_local.py  importação de dados visuais de uma cópia local
+  build.py         montagem reproduzível da interface
+tests/
+  test_selector.py testes isolados com pastas e dados sintéticos
+```
+
+Os assets e o produto gerado ficam separados:
+
+- `local/`: dados importados, ajustes da sua instalação e conteúdo local.
+- `kits/`: conjunto pessoal de uniformes.
+- `Sistema/Seletor.html`: resultado do build.
+- `Sistema/Python/`: runtime local, caso você utilize uma distribuição portátil em sua própria máquina.
+
+Esses diretórios e arquivos não são versionados. A interface gerada com dados locais não deve ser publicada como se fosse conteúdo original deste projeto.
+
+## Testes e desenvolvimento
+
+```powershell
+python tools/build.py --without-assets
+python -m unittest discover -s tests -v
+```
+
+Testes sintéticos executados num ambiente temporário:
+
+- troca com backup e preservação do goleiro;
+- conjunto incompleto rejeitado sem alterar o alvo;
+- servidor de prévia que bloqueia a requisição de aplicação.
+
+O workflow de [testes automáticos](https://github.com/Thomazrlima/pes-kit-selector/actions/workflows/tests.yml) utiliza Windows. Os testes não precisam de uma instalação do PES. A prévia desktop com os dados visuais locais também foi conferida em navegador, sem abrir o jogo; mudanças futuras no renderizador devem repetir essa conferência.
+
+## Limites e direitos
+
+Este é um projeto independente, sem afiliação com a Konami. O repositório distribui o código do seletor, não o PES, seus jogadores e animações, texturas, uniformes, escudos, fontes, ícones, executáveis ou arquivos de patches.
+
+Use somente arquivos locais que você tenha autorização para usar. A importação atual recupera os dados de uma cópia compatível do seletor anterior; ela não é um extrator genérico de todos os modelos e animações dos arquivos IMG. `originais.py` lê apenas as texturas originais especificamente suportadas em `dt0c.img`. O suporte a novos modelos, tipos de kit e arquivos precisa ser validado antes de ser anunciado.
+
+---
+
+<p align="center"><strong>PES Kit Selector</strong><br>Projeto independente de Thomaz Lima.</p>
